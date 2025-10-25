@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeGenie for Cursor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f1f5f9;
+    }
+
+    .header {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .status-card {
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .status-label {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: pulse 2s infinite;
+    }
+
+    .status-indicator.connected {
+      background: #10b981;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .toggle-card {
+      background: rgba(241, 245, 249, 0.98);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      color: #0f172a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(203, 213, 225, 0.5);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toggle-info {
+      flex: 1;
+    }
+
+    .toggle-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .toggle-desc {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 28px;
+      background: #d1d5db;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .toggle-switch.active {
+      background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    }
+
+    .toggle-switch-handle {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      background: white;
+      border-radius: 50%;
+      transition: all 0.3s;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .toggle-switch.active .toggle-switch-handle {
+      left: 25px;
+    }
+
+    .activity-card {
+      background: rgba(30, 41, 59, 0.6);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      display: none;
+    }
+
+    .activity-card.show {
+      display: block;
+    }
+
+    .activity-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .activity-text {
+      font-size: 13px;
+    }
+
+    .shortcut-hint {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .shortcut-hint kbd {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 11px;
+    }
+
+    .settings-toggle {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s;
+    }
+
+    .settings-toggle:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .settings-panel {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .settings-panel.show {
+      display: block;
+    }
+
+    .settings-row {
+      margin-bottom: 12px;
+    }
+
+    .settings-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .settings-label {
+      font-size: 11px;
+      margin-bottom: 4px;
+      opacity: 0.9;
+    }
+
+    .settings-input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+    }
+
+    .settings-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .settings-section {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .settings-section-title {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: white;
+    }
+
+    .settings-hint {
+      font-size: 11px;
+      opacity: 0.7;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .whitelist-container {
+      margin-bottom: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .whitelist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .whitelist-url {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-right: 8px;
+    }
+
+    .whitelist-remove {
+      background: rgba(239, 68, 68, 0.8);
+      border: none;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .whitelist-remove:hover {
+      background: rgba(239, 68, 68, 1);
+    }
+
+    .whitelist-add-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .whitelist-add-form .settings-input {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    .whitelist-add-btn {
+      background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .whitelist-add-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 12px rgba(6, 182, 212, 0.4);
+    }
+
+    .whitelist-empty {
+      text-align: center;
+      padding: 16px;
+      opacity: 0.6;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>CodeGenie for Cursor</h1>
+    <p>Your wish is my command</p>
+  </div>
+
+  <div class="content">
+    <!-- Connection Status -->
+    <div class="status-card">
+      <div class="status-row">
+        <span class="status-label">Cursor Connection</span>
+        <div class="status-indicator" id="status-indicator"></div>
+      </div>
+      <div id="status-text" style="font-size: 12px; opacity: 0.8;">Checking...</div>
+    </div>
+
+    <!-- Quick Toggle -->
+    <div class="toggle-card">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Editor Mode</div>
+          <div class="toggle-desc" id="mode-desc">Inactive</div>
+        </div>
+        <div class="toggle-switch" id="toggle-switch">
+          <div class="toggle-switch-handle"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Design Mode Toggle -->
+    <div class="toggle-card">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Design Mode</div>
+          <div class="toggle-desc" id="design-mode-desc">Visual styling controls</div>
+        </div>
+        <div class="toggle-switch" id="design-toggle-switch">
+          <div class="toggle-switch-handle"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Indicator -->
+    <div class="activity-card" id="activity-card">
+      <div class="activity-header">
+        <div class="spinner"></div>
+        <div class="activity-text" id="activity-text">Processing...</div>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcut Hint -->
+    <div class="shortcut-hint">
+      Quick toggle: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd>
+    </div>
+
+    <!-- Advanced Settings -->
+    <button class="settings-toggle" id="settings-toggle">Advanced Settings</button>
+    <div class="settings-panel" id="settings-panel">
+      <div class="settings-row">
+        <div class="settings-label">Cursor Server Port</div>
+        <input type="number" class="settings-input" id="port" value="9876" min="1000" max="65535">
+      </div>
+      
+      <!-- URL Whitelist -->
+      <div class="settings-section">
+        <div class="settings-section-title">Allowed Websites</div>
+        <div class="settings-hint">
+          Add URLs where the visual editor should work.
+        </div>
+        
+        <div class="whitelist-container" id="whitelist-container">
+          <!-- Whitelist items will be added here dynamically -->
+        </div>
+        
+        <div class="whitelist-add-form">
+          <input 
+            type="text" 
+            class="settings-input" 
+            id="new-url" 
+            placeholder="https://example.com or http://localhost:3000"
+          >
+          <button class="whitelist-add-btn" id="add-url-btn">Add URL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+src/**
+.vscode/**
+.vscode-test/**
+.gitignore
+tsconfig.json
+chrome-extension/**
+*.md
+CodeGenie-Distribution/**
+CodeGenie-Distribution 2/**
+CodeGenie-Distribution 3/**
+codegenie/**
+*.zip
+*.sh
+example-demo.html
+serve-demo.js
+setup.sh
+generate-icons.js
+quick-test.sh
+view-as-peer.sh
+create-distribution.sh
+node_modules/@types/**
+node_modules/@vscode/**
+node_modules/typescript/**
+node_modules/canvas/**
+

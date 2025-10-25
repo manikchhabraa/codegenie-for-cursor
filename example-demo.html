@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeGenie for Cursor - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backgroundColor: blue;
+}
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .card h2 {
+            color: #1f2937;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .button:hover {
+            background-color: #2563eb;
+        }
+
+        .button-secondary {
+            background-color: #10b981;
+        }
+
+        .button-secondary:hover {
+            background-color: #059669;
+        }
+
+        .button-danger {
+            background-color: #ef4444;
+        }
+
+        .button-danger:hover {
+            background-color: #dc2626;
+        }
+
+        .features {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .features h2 {
+            color: #1f2937;
+            font-size: 32px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-item {
+            padding: 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            transition: border-color 0.2s;
+        }
+
+        .feature-item:hover {
+            border-color: #3b82f6;
+        }
+
+        .feature-item h3 {
+            color: #1f2937;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .feature-item p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .banner {
+  background: linear-gradient(135deg, #f59e0b 0%, #dc2626 100%);
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+  margin-bottom: 40px;
+  color: pink;
+}
+
+        .banner h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .banner p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .vertical-banners-container {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .vertical-banner {
+            flex: 1;
+            background: linear-gradient(180deg, #8b5cf6 0%, #ec4899 100%);
+            padding: 40px 24px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .vertical-banner:hover {
+            transform: scale(1.02);
+        }
+
+        .vertical-banner h2 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            writing-mode: horizontal-tb;
+        }
+
+        .vertical-banner p {
+            font-size: 15px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+            opacity: 0.8;
+        }
+
+        .instructions {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .instructions h3 {
+            color: #92400e;
+            margin-bottom: 12px;
+        }
+
+        .instructions ol {
+            color: #78350f;
+            padding-left: 24px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        /* Tailwind-like utility classes for demo element */
+        .w-full {
+            width: 100%;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .py-4 {
+            padding-top: 16px;
+            padding-bottom: 16px;
+        }
+
+        .px-5 {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .border-none {
+            border: none;
+        }
+
+        .bg-white {
+            background-color: white;
+        }
+
+        .hover\:border-primaryColor:hover {
+            border-color: #06b6d4;
+        }
+
+        .z-10 {
+            z-index: 10;
+        }
+
+        .shadow-none {
+            box-shadow: none;
+        }
+
+        .rounded-lg {
+            border-radius: 8px;
+        }
+
+        .flex-1 {
+            flex: 1;
+        }
+
+        /* Red color override for the demo element */
+        div.w-full.flex.items-center {
+            color: red !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CodeGenie for Cursor Demo</h1>
+            <p>Click any element below to edit it in Cursor!</p>
+        </div>
+
+        
+
+        <div class="banner">
+            <h2>Try Editing This Banner!</h2>
+            <p>Click me and say "Change the background to blue" or "Make the text bigger"</p>
+        </div>
+
+        <div class="banner">
+            <h2>Try Editing This Banner!</h2>
+            <p>Click me and say "Change the background to blue" or "Make the text bigger"</p>
+        </div>
+
+        <div class="vertical-banners-container">
+            <div class="vertical-banner">
+                <h2>🎨 Vertical Banner 1</h2>
+                <p>This is a vertical banner! Try editing me with commands like "Change the gradient colors" or "Make this wider"</p>
+            </div>
+            <div class="vertical-banner">
+                <h2>🚀 Vertical Banner 2</h2>
+                <p>Another vertical banner here! Click me and say "Add a border" or "Change the height"</p>
+            </div>
+        </div>
+
+        <!-- Demo element matching your CSS selector -->
+        <div class="w-full flex items-center py-4 px-5 border-none bg-white hover:border-primaryColor z-10 shadow-none rounded-lg flex-1" style="color: red; margin-bottom: 20px; background-color: rgb(255, 255, 255); font-size: 16px; font-weight: 400; padding: 16px 20px; display: flex; position: static;">
+            Create and track expenses, reports, or advances with ease Create New   Log Expense  Create Expense Report  Request Advance
+        </div>
+
+        <div class="demo-grid">
+            
+
+            
+
+            
+        </div>
+
+        
+                <div class="feature-item">
+                    <h3>📝 Content</h3>
+                    <p>Text, headings, labels, and copy</p>
+                </div>
+                <div class="feature-item">
+                    <h3>📐 Layout</h3>
+                    <p>Size, position, alignment, and structure</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🔧 Behavior</h3>
+                    <p>Add interactions, animations, or functionality</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Built with ❤️ for the Cursor community</p>
+            <p style="margin-top: 8px; font-size: 14px;">
+                This is a demo page. Serve it locally (port 3000, 5173, 8080, etc.) to test the extension!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Simple demo script
+        document.querySelectorAll('.button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('Button clicked! Try editing this button with CodeGenie for Cursor instead.');
+            });
+        });
+    </script>
+</body>
+</html>
+

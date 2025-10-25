@@ -1,0 +1,67 @@
+{
+  "name": "codegenie-for-cursor",
+  "displayName": "CodeGenie for Cursor",
+  "description": "Your wish is my command - Click any element and watch the magic happen in Cursor AI",
+  "version": "1.0.4",
+  "publisher": "manikchhabraa",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cursor-visual-editor.startServer",
+        "title": "Start CodeGenie Server"
+      },
+      {
+        "command": "cursor-visual-editor.stopServer",
+        "title": "Stop CodeGenie Server"
+      },
+      {
+        "command": "cursor-visual-editor.resetSession",
+        "title": "CodeGenie: Reset Chat Session"
+      }
+    ],
+    "configuration": {
+      "title": "CodeGenie for Cursor",
+      "properties": {
+        "cursorVisualEditor.port": {
+          "type": "number",
+          "default": 9876,
+          "description": "Port for the local server"
+        },
+        "cursorVisualEditor.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start server on extension activation"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/node": "^20.19.18",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^2.19.0",
+    "canvas": "^3.2.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}

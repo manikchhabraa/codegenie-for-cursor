@@ -1,0 +1,11 @@
+node_modules/
+out/
+*.vsix
+*.zip
+.vscode-test/
+*.log
+.DS_Store
+.codegenie/
+dist/
+build/
+*.mp4
